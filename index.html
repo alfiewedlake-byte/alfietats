@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tattoo Pricing Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .calculator { margin: 50px; }
+        input[type="number"] { width: 100px; }
+        .result { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Tattoo Pricing Calculator</h1>
+        <label for="size">Size (sq. inches):</label>
+        <input type="number" id="size" /><br /><br />
+        <label for="complexity">Complexity (1-5):</label>
+        <input type="number" id="complexity" min="1" max="5" /><br /><br />
+        <button onclick="calculatePrice()">Calculate Price</button>
+        <div class="result" id="result"></div>
+    </div>
+    <script>
+        function calculatePrice() {
+            const size = document.getElementById('size').value;
+            const complexity = document.getElementById('complexity').value;
+            const basePrice = 50; // Base price for tattoo
+            const cost = basePrice + (size * complexity);
+            document.getElementById('result').innerText = `Total Price: $${cost}`;
+        }
+    </script>
+</body>
+</html>
